@@ -8,3 +8,6 @@ The first day and excited to learn(<emoji>thumbs up</emoji>).
 
 26-10-2027
 A small case study is being completed and need to analyse it more well.
+
+java practice link:
+https://github.com/bss2898/javaphile
