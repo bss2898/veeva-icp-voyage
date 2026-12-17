@@ -1,0 +1,79 @@
+Playlist Link:-https://youtube.com/playlist?list=PLUDwpEzHYYLuOleK8iPl6kc2UbXGvllBY&si=bPkhQSV5XWyAhoI5
+*
+could you list the all of the topics being used here like the methods and concepts and all
+and any assignments given also
+*
+Video-1 Summary:-
+This video provides a comprehensive guide to setting up and using the **Cucumber BDD framework** with **Selenium** and **Java**. Below are the key topics, dependencies, and setup procedures covered.
+
+### **Core Topics and Concepts**
+
+*   **Methodologies:** Comparison of *Test Driven Development (TDD)* vs. *Behavior Driven Development (BDD)*.
+*   **Framework Architecture:** Understanding the structure of a BDD project.
+*   **Cucumber Basics:** Introduction to *Cucumber*, *Gherkin* syntax, and its role in automation.
+*   **Automation Components:**
+    *   **Feature Files:** Writing test scenarios using *Gherkin* keywords (Given, When, Then, And, But).
+    *   **Step Definition Files:** Mapping *Gherkin* steps to *Java* code.
+    *   **JUnit Test Runner:** Configuring the runner class to execute tests.
+
+### **Dependencies (Maven `pom.xml`)**
+
+To integrate these tools, the following core dependencies are required in your `pom.xml` file:
+
+*   *Selenium Java*: The core library for browser automation.
+*   *Cucumber Java*: The engine for executing BDD scenarios.
+*   *Cucumber JUnit*: Integration to allow running *Cucumber* tests via the *JUnit* framework.
+
+-----
+
+### **Setup Steps (Sequential)**
+
+#### **For IntelliJ IDEA**
+
+1.  **Project Creation:** Open *IntelliJ*, select **New Project**, choose **Maven** as the build tool, and complete the project metadata.
+2.  **Add Dependencies:** Open the `pom.xml` file and add the *Selenium*, *Cucumber-Java*, and *Cucumber-JUnit* dependencies.
+3.  **Plugin Installation:** Navigate to **Settings** -\> **Plugins**, search for the *Cucumber for Java* plugin, and install it to enable syntax highlighting.
+4.  **Create Structure:** Create the project directory structure (`src/test/java`, `src/test/resources`).
+5.  **Develop Files:** Add a `.feature` file (features), a *Step Definition* class (logic), and a *Test Runner* class (execution).
+
+#### **For Eclipse IDE**
+
+1.  **Project Creation:** Open *Eclipse*, go to **File** -\> **New** -\> **Maven Project**. Skip archetype selection, enter Group ID and Artifact ID, then finish.
+2.  **Add Dependencies:** Open the `pom.xml` file in the project root and add the required *Selenium*, *Cucumber-Java*, and *Cucumber-JUnit* dependencies.
+3.  **Install Plugin:** Go to **Help** -\> **Eclipse Marketplace**, search for "*Cucumber*" (e.g., *Cucumber Eclipse Plugin*), and install it to support feature file editing.
+4.  **Structure Setup:** Create necessary folders under `src/test/java` and `src/test/resources`.
+5.  **Code Implementation:** Write your *Feature* files in the resources folder, *Step Definitions* for logic, and the *Test Runner* class to trigger the tests.
+
+### **Assignments**
+
+While specific homework isn't dictated, the workflow essentially serves as a hands-on assignment:
+
+*   Build a complete *Maven* project from scratch.
+*   Configure the *Cucumber* runner to execute a simple test scenario.
+
+
+
+Video-2
+### Main Topics & Concepts Covered
+
+*   **Testing Methodologies & Tools**: Covers **TDD** (Test-Driven Development) meaning and disadvantages, **BDD** (Behavior-Driven Development) meaning, TDD vs. BDD tools, functional vs. acceptance testing differences, **Cucumber**, and **Maven** advantages (00:00-17:23).
+*   **IDE & Project Setup**: Demonstrates **IntelliJ IDEA** setup (theme change, Maven project creation, `pom.xml` dependencies, **Cucumber for Java** plugin, JUnit/Hamcrest JARs) (20:26-42:43) as well as **Eclipse** Maven/Cucumber setup (48:18-53:31).
+*   **Framework Execution & Architecture**: Covers **TestNG** vs. **Cucumber** execution flow, feature files, **Gherkin**, step definitions, and test runners (58:04-59:51).
+
+### Methods & Coding Concepts Shown in Frames
+
+*   **Selenium & Page Object / Step Structure**: The code editor shows login/admin step methods and browser/driver handling (such as launching Chrome via `System.setProperty("webdriver.chrome.driver", ...)` and `WebDriver` actions) alongside `Assert` checks (22:25-39:51).
+*   **Test Runner & Hooks/Steps**: The editor displays Cucumber/JUnit test classes and step definition methods for user login and admin actions (41:17-59:51).
+
+### Cucumber & Plugin Setup Process
+
+1.  **Create a Maven Project**: Set up a new Maven project in your IDE (IntelliJ IDEA or Eclipse) (23:21, 48:18).
+2.  **Configure Dependencies (`pom.xml`)**: Add required Selenium, Cucumber, and test dependencies in `pom.xml` (28:05, 49:13-50:12).
+3.  **Install & Add Plugins / Libraries**: Add the **Cucumber for Java** plugin and required JUnit/Hamcrest libraries in IntelliJ (37:39-42:43) or the Cucumber plugin in Eclipse (53:31).
+4.  **Build Features, Steps & Runner**: Create `.feature` files using Gherkin, implement step definitions, and configure a test runner class (58:17-59:51).
+
+### Assignments Given
+
+*   No formal homework assignments or practice tasks are listed in the video description or shown on screen.
+
+
