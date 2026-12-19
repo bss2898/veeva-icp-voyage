@@ -1,0 +1,101 @@
+could you list the all of the topics being used here like the methods and concepts and all
+and any assignments given also
+
+Session-1 (42)
+
+### Topics & Concepts Covered
+
+*   **TestNG Overview & Benefits:** Introduces TestNG as a testing framework for Selenium with Java, covering test case management, test suites, grouping, prioritization, parameterization, parallel testing, and report generation (1:35-6:26, 7:15-7:26).
+*   **TestNG Installation & Configuration:** Covers installing the TestNG plugin via Eclipse Marketplace (also applicable on Mac) and configuring it by adding the TestNG library to the build path or adding a dependency in `pom.xml` (16:46-17:43, 23:45-23:59).
+*   **`@Test` Annotation vs. `main()` Method:** Explains writing TestNG test classes without a `main` method, using `void` methods annotated with `@Test` imported from `org.testng.annotations` and running them as a TestNG Test (24:39-25:59, 29:36-29:41, 31:56-32:58).
+*   **Test Execution Order & Priority Rules:** Demonstrates default alphabetical execution when no priority is set, custom execution order via `priority`, independence from method placement order in code, non-consecutive/random priority numbers, a default priority of `0`, tie-breaking in alphabetical order for equal priorities, negative priority values, and skipping unannotated methods (39:56-49:15, 54:16-54:24).
+*   **Selenium WebDriver Integration:** Shows structuring an *OrangeHRM* test with a class-level `WebDriver` instance so multiple `@Test` methods can share the driver across steps (55:18-55:25, 57:29-59:34, 1:01:23-1:03:34, 1:07:17-1:08:25).
+*   **TestNG XML Files & Reports:** Covers running single or multiple test classes via XML (`testng.xml` / custom `.xml`), both auto-generating via **Convert to TestNG** and writing `<suite>`, `<test>`, `<classes>`, and `<class>` tags manually, viewing console/hierarchy results, and inspecting generated reports (`emailable-report.html` and `index.html` inside `test-output` after refreshing) (1:09:37-1:14:07, 1:17:15-1:22:13, 1:27:08-1:36:25).
+
+### Methods & Annotations Used
+
+*   **Annotations & Attributes:** `@Test` and `@Test(priority = ...)` from `org.testng.annotations` (25:40-25:43, 31:56-32:15, 40:00-40:10, 58:04-58:12).
+*   **First Test Case Methods (`FirstTestCase`):** `openApp()`, `login()`, and `logout()` (later `logOut()`) (28:38-29:10, 30:02-30:24, 40:30-40:39).
+*   ***OrangeHRM* Test Methods (`OrangeHRMTest`):** `openApp()`, `testLogo()`, `testLogin()`, and `closeApp()` (57:29-57:44, 57:56-59:20, 1:06:46-1:07:00).
+*   **WebDriver Calls:** `new ChromeDriver()`, `driver.get(...)`, `driver.manage().window().maximize()`, `driver.manage().timeouts().implicitlyWait(...)`, `driver.findElement(...)`, `.isDisplayed()`, `.sendKeys(...)`, `.click()`, and `driver.close()` (59:57-1:01:25, 1:05:17-1:07:00).
+
+### Practice Tasks & Assignments Given
+
+*   **Configure TestNG:** Set up TestNG in your project and verify it works (23:01-23:05, 1:36:41-1:36:46).
+*   **Test Priority Rules:** Practice the priority behaviors—such as execution order, method placement, non-consecutive numbers, default `0`, equal priorities, and negative values—and review the session recording if needed (54:25-54:36, 1:36:46-1:36:53, 1:37:18-1:37:24).
+*   **Create & Run XML Suites + Check Reports:** Create XML files both automatically and manually, inspect the XML tags, run the suite, refresh the project, and view the generated TestNG reports (1:33:13-1:33:21, 1:36:53-1:37:03).
+
+Session-2
+**TestNG Annotations & Execution Hierarchy**
+
+*   **@Test Annotation:** Marks actual test methods where validations belong and supports priorities (0:45-1:23).
+*   **@BeforeMethod & @AfterMethod:** Runs before and after every `@Test` method in a class (1:30-1:40, 2:25-9:54, 17:15-18:07).
+*   **@BeforeClass & @AfterClass:** Runs once before and once after all `@Test` methods in a class (1:41-1:48, 18:58-25:42).
+*   **@BeforeTest & @AfterTest:** Operates at the `<test>` tag level in the TestNG XML file (1:49-1:57, 29:37-30:36).
+*   **@BeforeSuite & @AfterSuite:** Operates at the suite level across `<test>` tags/classes in XML (1:58-2:04, 42:59-46:13, 58:02-58:57).
+*   **Execution Order & Reporting:** Non-`@Test` annotations control execution flow and do not appear as passed/failed test results in the output/report (15:13-16:31, 48:36-55:50).
+
+**Assertions & Validation Methods**
+
+*   **Why Assertions Over `if-else`:** Print statements only show in console output, whereas assertions pass/fail the `@Test` method and log outcomes in reports (59:27-1:13:16).
+*   **Hard Assertions (`Assert` class):** Static methods on TestNG's `Assert` class (`org.testng.Assert`) that immediately stop the test method when a check fails (1:13:42-1:14:58, 1:24:53-1:30:08).
+    *   `Assert.assertEquals(...)` and `Assert.assertNotEquals(...)` (1:07:38-1:08:12, 1:14:58-1:20:51)
+    *   `Assert.assertTrue(...)` and `Assert.assertFalse(...)` (1:10:40-1:11:08, 1:20:54-1:23:48)
+    *   `Assert.fail()` (1:23:54-1:24:35)
+*   **Soft Assertions (`SoftAssert` class):** Methods called on a `SoftAssert` object (`org.testng.asserts.SoftAssert`) that continue executing remaining statements after a failure, requiring `assertAll()` at the end so failures are reported (1:13:48-1:13:55, 1:30:13-1:39:21).
+
+**Assignments & Practice Exercises**
+
+*   **Before/After Method & Class Demos:** Create `AnnotationsDemo1` with `login`, `search`, `advancedSearch`, and `logout` using `@BeforeMethod`/`@AfterMethod` (9:55-18:07), then adapt into a single-entry/single-exit flow using `@BeforeClass`/`@AfterClass` (22:56-25:42).
+*   **XML Suite & Hierarchy Practice:** Build multi-class/multi-test XML suites (`C1`, `C2`, `C3` or `AllAnnotations`) to observe execution order across suite, test, class, and method levels (43:40-55:50).
+*   **Assertions Practice:** Compare `if-else` checks against `Assert` methods in `AssertionsDemo` / `HardAssertionsDemo` (1:00:34-1:24:35), and test `SoftAssert` with `assertAll()` versus omitting `assertAll()` (1:30:13-1:36:18).
+
+
+
+Session-3
+Here is a breakdown of the TestNG topics, test methods, concepts, and practice tasks covered in the video:
+
+**Core Concepts & Attributes**
+
+*   **Default TestNG Execution & Skipping:** TestNG runs all `@Test` methods by default unless dependencies fail or are skipped, in which case dependent tests are automatically skipped rather than unnecessarily run (01:02-03:45, 13:50-14:19).
+*   **Dependency Methods (`dependsOnMethods`):** Specifies one or more prerequisite test methods inside `@Test(dependsOnMethods = {"method1", "method2"})` so dependent methods only run if prerequisites pass (10:43-12:26, 16:42-20:44).
+*   **Test Priority (`priority`):** Controls execution order of `@Test` methods using numeric priorities like `priority = 1`, `2`, `3`, etc. (05:16-06:17).
+*   **Assertions (`Assert.assertTrue`):** Used in the demos to simulate passing (`true`) and failing (`false`) test outcomes (06:36-07:50).
+*   **Grouping Tests (`groups`):** Categorizes `@Test` methods into custom groups (such as `sanity`, `regression`, and `functional`), including assigning multiple groups to a single method (21:20-25:00, 34:10-36:45).
+*   **TestNG XML Filtering (`<groups>`, `<run>`, `<include>`, `<exclude>`):** Filters which test groups execute from configured classes, placed before `<classes>` inside `<test>` (25:25-25:58, 42:15-58:31).
+
+**Test Classes & Methods Covered**
+
+*   **Dependency Demo (`DependencyMethods` class):** `openApp`, `login`, `search`, `advSearch` (advanced search), and `logout` (04:46-06:17, 12:26-13:13).
+*   **Grouping Demo — `LoginTest` class:** `loginByEmail`, `loginByFacebook`, and `loginByTwitter` (26:35-28:05).
+*   **Grouping Demo — `SignupTest` class:** `signupByEmail`, `signupByFacebook`, and `signupByTwitter` (28:24-29:50).
+*   **Grouping Demo — `PaymentTest` class:** `paymentInRupees` and `paymentInDollars` (29:55-31:05).
+
+**Assignments & Practice Tasks**
+
+*   **Practice Dependency Scenarios:** Test how skipping behaves when `openApp` fails, when `login` fails after `openApp` passes, and when `advSearch` depends on multiple methods (`login` and `search`) while one fails (13:50-19:57, 59:46-1:00:38).
+*   **Practice Group Filtering in XML (`grouping.xml`):** Configure and run filters for only `sanity`, only `regression`, `sanity` excluding `regression`, `regression` excluding `sanity`, combined `functional` tests (both `sanity` and `regression`), and excluding `functional` while leaving `<include>` unset (44:27-58:31, 59:46-1:00:38).
+*   **Review `@Test` Attributes:** Recall the three `@Test` attributes covered so far (`priority`, `dependsOnMethods`, and `groups`) before upcoming sessions on parallel testing and parameterization (59:46-1:02:05).
+
+
+Session-4
+**Parameterization Concepts**
+
+*   **TestNG Parameterization:** Passing runtime values to test methods via `@DataProvider` or TestNG XML configuration (0:13, 0:30).
+*   **Data-Driven Testing:** Repeating a test method across multiple datasets without writing explicit loops inside the test method (0:51, 9:25).
+*   **Cross-Browser, Serial, and Parallel Testing:** Running tests across Chrome, Edge, and Firefox sequentially via multiple `<test>` tags or concurrently using `parallel` and `thread-count` attributes (1:13, 1:23:06, 1:26:10).
+
+**Annotations, Methods & Syntax**
+
+*   **`@DataProvider` & `name` Attribute:** Defining a data-supplying method (such as `loginData`) with a unique `name` referenced by `@Test(dataProvider = "...")` (0:37, 23:01, 51:05).
+*   **Return Type (`Object[][]`):** Returning a two-dimensional `Object` array so data providers can supply various data types (26:39, 27:04, 40:28).
+*   **`indices` Attribute:** Selecting specific data rows by zero-based index (e.g., `0, 1` or `0, 3, 4`) rather than a range (46:25, 49:49, 51:27).
+*   **Test Lifecycle & Methods:** Using `@BeforeClass` (`setup`), `@Test` with `priority` (e.g., `testLogo`, `testTitle`, `testURL`), and `@AfterClass` (`tearDown`) alongside Selenium commands and assertions (20:30, 54:13, 59:04).
+*   **`@Parameters` Annotation & `switch` Statement:** Receiving XML `<parameter>` values (such as `browser` and `URL`) in `setup` and normalizing case (such as converting to lowercase) to launch the matching WebDriver (1:07:45, 1:10:10, 1:16:02).
+*   **XML `parallel` & `thread-count`:** Configuring `parallel="tests"` (or `classes`, though test-level is preferred to avoid class-dependency failures) and setting a moderate `thread-count` between 2 and 5 (1:26:39, 1:27:55, 1:33:22).
+
+**Assignments & Practice Tasks**
+
+*   **Step-by-Step Hands-On Practice:** Build a test case, execute it via TestNG XML, pass the `browser` parameter, run sequential multi-browser tests, and enable parallel execution (1:43:35, 1:43:48).
+*   **Write Code Yourself First:** Avoid copy-pasting the instructor's code directly; code it yourself first and use the video only if stuck (1:44:09).
+

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="AnnotationSuite">
+
+    <test name="AnnotationTest">
+
+        <classes>
+            <class name="testng.session2.AllAnnotations"/>
+            <class name="testng.session2.C1"/>
+            <class name="testng.session2.C2"/>
+            <class name="testng.session2.C3"/>
+        </classes>
+
+    </test>
+
+</suite>

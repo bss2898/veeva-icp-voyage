@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="ParallelSuite" parallel="tests" thread-count="2">
+
+    <test name="ChromeTest">
+
+        <parameter name="browser" value="chrome"/>
+        <parameter name="URL" value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
+
+        <classes>
+            <class name="testng.session4.ParameterTest"/>
+        </classes>
+
+    </test>
+
+    <test name="EdgeTest">
+
+        <parameter name="browser" value="edge"/>
+        <parameter name="URL" value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
+
+        <classes>
+            <class name="testng.session4.ParameterTest"/>
+        </classes>
+
+    </test>
+
+</suite>

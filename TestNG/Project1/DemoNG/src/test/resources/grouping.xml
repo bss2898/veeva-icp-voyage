@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="GroupingSuite">
+
+    <test name="SanityTest">
+
+        <groups>
+            <run>
+                <include name="sanity"/>
+                <exclude name="regression"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="testng.session3.LoginTest"/>
+            <class name="testng.session3.SignupTest"/>
+            <class name="testng.session3.PaymentTest"/>
+        </classes>
+
+    </test>
+
+</suite>
